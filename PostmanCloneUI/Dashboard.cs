@@ -1,9 +1,16 @@
 namespace PostmanCloneUI;
 
-public partial class Form1 : Form
+public partial class Dashboard : Form
 {
-    public Form1()
+    public Dashboard()
     {
         InitializeComponent();
+
+       
     }
+
+     private void callApiButton_Click(object? sender, EventArgs e)
+        {
+            MessageBox.Show("Button clicked!");
+        }
 }
