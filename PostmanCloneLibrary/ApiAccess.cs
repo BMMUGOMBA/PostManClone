@@ -16,10 +16,7 @@ public class ApiAccess : IApiAccess
             
 
             if(formatOutput)
-            {   var jsonElement = JsonSerializer.Deserialize<JsonElement>(json);
-                   json = JsonSerializer.Serialize(jsonElement,
-                new JsonSerializerOptions {WriteIndented = true});
-            }
+                 json = ResponseFormatter.PrettyJsonOrRaw(json);
 
             return json;
         }
@@ -36,9 +33,10 @@ public class ApiAccess : IApiAccess
             return false;
         }
 
-        bool output = Uri.TryCreate(url, UriKind.Absolute, out Uri uriOutput) && (uriOutput.Scheme == Uri.UriSchemeHttps);
-
-        return output;
+        return Uri.TryCreate(url?.Trim(), UriKind.Absolute, out var uri)
+                && (uri.Scheme == Uri.UriSchemeHttp
+                    || uri.Scheme == Uri.UriSchemeHttps)
+                && !string.IsNullOrEmpty(uri.Host);
     }
 
   

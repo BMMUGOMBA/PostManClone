@@ -22,25 +22,23 @@ public partial class Dashboard : Form
             resultsText.Text = "Invalid URL";
             return;
         }
+        callApiButton.Enabled = false;
+        statusLabel.Text = "Calling API...";
         try
         {
-            //MessageBox.Show("Button clicked!");
-            //apiText.Text = "Calling API";
-
-             resultsText.Text = "Calling API ....";
-
-            resultsText.Text = await api.CallApiAsync(apiText.Text);
-
-            apiText.Text = "Ready";
+            resultsText.Text = await api.CallApiAsync(apiText.Text.Trim());
+            statusLabel.Text = "Response received";
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             resultsText.Text = "Error: " + ex.Message;
-            //MessageBox.Show("System Failed!");\
-            apiText.Text = "Error";
-
+            statusLabel.Text = "Error";
         }
-            
+        finally
+        {
+            callApiButton.Enabled = true;
+        }
+                    
         }
 
          
