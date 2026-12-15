@@ -18,23 +18,10 @@ public class ApiAccess : IApiAccess
     public ApiAccess(HttpClient client) => this.client = client;
     public async Task<string> CallApiAsync(string url, bool formatOutput = true, HttpAction action = HttpAction.GET)
     {
-        var response = await client.GetAsync(url);
-
-        if(response.IsSuccessStatusCode)
-        {
-            string json = await response.Content.ReadAsStringAsync();
-
-            
-
-            if(formatOutput)
-                 json = ResponseFormatter.PrettyJsonOrRaw(json);
-
-            return json;
-        }
-        else
-        {
-            return $"Error: {response.StatusCode}";
-        }
+        var response = await SendAsync(new ApiRequest(url, action));
+        return formatOutput
+            ? ResponseFormatter.PrettyJsonOrRaw(response.Body)
+            : response.Body;
     }
 
      public bool IsValidUrl(string url)
