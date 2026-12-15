@@ -133,7 +133,8 @@ partial class Dashboard
         // Wire the event when implementing the API call:
         callApiButton.Click += callApiButton_Click;
 
-        apiLayout.Controls.Add(apiLabel, 0, 0);
+        //apiLayout.Controls.Add(apiLabel, 0, 0);
+        apiLayout.Controls.Add(methodCombo,0,0);
         apiLayout.Controls.Add(apiText, 1, 0);
         apiLayout.Controls.Add(callApiButton, 2, 0);
 
