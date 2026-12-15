@@ -26,8 +26,10 @@ public partial class Dashboard : Form
         statusLabel.Text = "Calling API...";
         try
         {
-            resultsText.Text = await api.CallApiAsync(apiText.Text.Trim());
-            statusLabel.Text = "Response received";
+            var response = await api.SendAsync(new ApiRequest(apiText.Text.Trim()));
+            resultsText.Text = ResponseFormatter.PrettyJsonOrRaw(response.Body);
+            statusLabel.Text = $"{response.StatusCode} {response.ReasonPhrase} | "
+            + $"{response.ElapsedMilliseconds} ms | {response.BodyBytes} bytes";
         }
         catch (Exception ex)
         {
