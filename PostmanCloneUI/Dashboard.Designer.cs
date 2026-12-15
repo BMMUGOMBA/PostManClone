@@ -168,6 +168,18 @@ partial class Dashboard
         statusLabel.Text = "Ready";
         statusStrip.Items.Add(statusLabel);
 
+        //Configure combo box
+        methodCombo.Name = "methodCombo";
+        methodCombo.DropDownStyle = ComboBoxStyle.DropDownList;
+        methodCombo.DataSource = Enum.GetValues<PostmanCloneLibrary.HttpAction>();
+        methodCombo.SelectedItem = PostmanCloneLibrary.HttpAction.GET;
+        methodCombo.MinimumSize = new Size(92, 0);
+        methodCombo.Anchor = AnchorStyles.Left;
+        methodCombo.Margin = new Padding(0, 0, 8, 0);
+        methodCombo.TabIndex = 0;
+        apiText.TabIndex = 1;
+        callApiButton.TabIndex = 2;
+
         Controls.Add(mainLayout);
         Controls.Add(statusStrip);
         AcceptButton = callApiButton;
