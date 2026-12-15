@@ -37,6 +37,7 @@ partial class Dashboard
     private ToolStripStatusLabel statusLabel = null!;
     private TableLayoutPanel mainLayout = null!;
     private TableLayoutPanel apiLayout = null!;
+    private ComboBox methodCombo = null;
 
     /// <summary>
     /// Initializes the form and its controls.
@@ -55,6 +56,7 @@ partial class Dashboard
         statusLabel = new ToolStripStatusLabel();
         mainLayout = new TableLayoutPanel();
         apiLayout = new TableLayoutPanel();
+        methodCombo = new ComboBox();
 
         SuspendLayout();
         mainLayout.SuspendLayout();
