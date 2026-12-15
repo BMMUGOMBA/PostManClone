@@ -9,13 +9,15 @@ public partial class Dashboard : Form
     public Dashboard()
     {
         InitializeComponent();
+
+        AddEditorTab("Headers", headersGrid);
     }
 
     private async void callApiButton_Click(object? sender, EventArgs e)
     {
-        // Validate the API URL
         resultsText.Text = "";
 
+        // Validate URL
         if (api.IsValidUrl(apiText.Text) == false)
         {
             resultsText.Text = "Invalid URL";
@@ -27,17 +29,38 @@ public partial class Dashboard : Form
 
         try
         {
-            // Retrieve the selected HTTP action
+            // Retrieve HTTP method
             var action = (HttpAction)methodCombo.SelectedItem!;
 
-            // Construct and execute the API request
-            var response = await api.SendAsync(
-                new ApiRequest(apiText.Text.Trim(), action));
+            // Retrieve content type
+            string type = bodyTypeCombo.Text;
 
-            resultsText.Text = ResponseFormatter.PrettyJsonOrRaw(response.Body);
+            // Retrieve request body
+            string? body = type == "None"
+                ? null
+                : bodyText.Text;
 
-            statusLabel.Text = $"{response.StatusCode} {response.ReasonPhrase} | "
-                + $"{response.ElapsedMilliseconds} ms | {response.BodyBytes} bytes";
+            // Construct request with headers
+            var request = new ApiRequest(
+                apiText.Text.Trim(),
+                action,
+                body,
+                body is null ? "application/json" : type,
+                ReadEntries(headersGrid)
+            );
+
+            // Execute request
+            var response = await api.SendAsync(request);
+
+            // Display response
+            resultsText.Text =
+                ResponseFormatter.PrettyJsonOrRaw(response.Body);
+
+            // Display response metadata
+            statusLabel.Text =
+                $"{response.StatusCode} {response.ReasonPhrase} | "
+                + $"{response.ElapsedMilliseconds} ms | "
+                + $"{response.BodyBytes} bytes";
         }
         catch (Exception ex)
         {

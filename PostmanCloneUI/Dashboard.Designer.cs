@@ -199,83 +199,48 @@ partial class Dashboard
         apiLayout.Controls.Add(apiText, 1, 0);
         apiLayout.Controls.Add(callApiButton, 2, 0);
 
-        // =====================================
+       // =====================================
         // REQUEST EDITOR
         // =====================================
 
         requestTabs.Name = "requestTabs";
         requestTabs.Dock = DockStyle.Fill;
-        requestTabs.Margin = new Padding(0, 12, 0, 0);
+        requestTabs.Margin = new Padding(0, 8, 0, 0);
         requestTabs.TabIndex = 2;
 
         // Create Body tab
+        var bodyPage = new TabPage("Body");
 
-        TabPage bodyTab = new TabPage("Body");
-
-        bodyTab.Name = "bodyTab";
-        bodyTab.Padding = new Padding(8);
-        bodyTab.UseVisualStyleBackColor = true;
-
-        // Body layout
-
-        TableLayoutPanel bodyLayout = new TableLayoutPanel();
-
-        bodyLayout.Name = "bodyLayout";
-        bodyLayout.Dock = DockStyle.Fill;
-        bodyLayout.ColumnCount = 1;
-        bodyLayout.RowCount = 2;
-
-        bodyLayout.ColumnStyles.Add(
-            new ColumnStyle(SizeType.Percent, 100F));
-
-        bodyLayout.RowStyles.Add(
-            new RowStyle(SizeType.AutoSize));
-
-        bodyLayout.RowStyles.Add(
-            new RowStyle(SizeType.Percent, 100F));
-
-        // Body format selector
-
+        // Configure body content type selector
         bodyTypeCombo.Name = "bodyTypeCombo";
         bodyTypeCombo.DropDownStyle = ComboBoxStyle.DropDownList;
-        bodyTypeCombo.Anchor = AnchorStyles.Left;
-        bodyTypeCombo.Width = 150;
-        bodyTypeCombo.Margin = new Padding(0, 0, 0, 8);
 
         bodyTypeCombo.Items.AddRange(new object[]
         {
             "None",
-            "JSON",
-            "Text",
-            "XML",
-            "HTML"
+            "application/json",
+            "text/plain",
+            "application/xml"
         });
 
-        bodyTypeCombo.SelectedIndex = 1;
-        bodyTypeCombo.TabIndex = 0;
+        bodyTypeCombo.SelectedIndex = 0;
+        bodyTypeCombo.Dock = DockStyle.Top;
 
-        // Request body textbox
-
+        // Configure body editor
         bodyText.Name = "bodyText";
-        bodyText.Dock = DockStyle.Fill;
         bodyText.Multiline = true;
-        bodyText.AcceptsReturn = true;
-        bodyText.AcceptsTab = true;
         bodyText.ScrollBars = ScrollBars.Both;
         bodyText.WordWrap = false;
+        bodyText.Dock = DockStyle.Fill;
         bodyText.Font = new Font("Consolas", 11F);
-        bodyText.Margin = new Padding(0);
-        bodyText.TabIndex = 1;
+        bodyText.AcceptsReturn = true;
+        bodyText.AcceptsTab = true;
 
-        // Assemble body editor
+        // Assemble Body tab
+        bodyPage.Controls.Add(bodyText);
+        bodyPage.Controls.Add(bodyTypeCombo);
 
-        bodyLayout.Controls.Add(bodyTypeCombo, 0, 0);
-        bodyLayout.Controls.Add(bodyText, 0, 1);
-
-        bodyTab.Controls.Add(bodyLayout);
-
-        requestTabs.TabPages.Add(bodyTab);
-
+        requestTabs.TabPages.Add(bodyPage);
         // =====================================
         // RESULTS LABEL
         // =====================================
