@@ -6,12 +6,15 @@ partial class Dashboard
 {
     private readonly DataGridView headersGrid = CreateKeyValueGrid();
 
+    private readonly DataGridView queryGrid = CreateKeyValueGrid();
+
     private static DataGridView CreateKeyValueGrid()
     {
         var grid = new DataGridView
         {
             Dock = DockStyle.Fill,
-            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+            AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.Fill,
             RowHeadersVisible = false,
             AllowUserToAddRows = true,
             AllowUserToDeleteRows = true

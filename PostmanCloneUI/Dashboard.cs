@@ -11,13 +11,14 @@ public partial class Dashboard : Form
         InitializeComponent();
 
         AddEditorTab("Headers", headersGrid);
+        AddEditorTab("Params", queryGrid);
     }
 
     private async void callApiButton_Click(object? sender, EventArgs e)
     {
         resultsText.Text = "";
 
-        // Validate URL
+        // Validate the original URL
         if (api.IsValidUrl(apiText.Text) == false)
         {
             resultsText.Text = "Invalid URL";
@@ -40,9 +41,14 @@ public partial class Dashboard : Form
                 ? null
                 : bodyText.Text;
 
-            // Construct request with headers
-            var request = new ApiRequest(
+            // Construct URL with query parameters
+            var url = UrlBuilder.AddQuery(
                 apiText.Text.Trim(),
+                ReadEntries(queryGrid));
+
+            // Construct the API request
+            var request = new ApiRequest(
+                url,
                 action,
                 body,
                 body is null ? "application/json" : type,
